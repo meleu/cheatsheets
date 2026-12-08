@@ -1,0 +1,20 @@
+# ortie is used to perform himalaya authentication
+
+##############
+# log in again
+##############
+
+ortie -a <my-account> auth get
+# opens the browswer with a localhost URL,
+# copy that URL
+
+# in the terminal ortie will print a command
+# you must copy and complete with the URL.
+# Something like this:
+ortie auth resume \
+  --state='<chars>' \
+  --pkce='<more-chars>' \
+  '<paste-the-URL-here>'
+
+# check it worked
+ortie -a <my-account> token inspect

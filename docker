@@ -40,3 +40,18 @@ docker volume prune
 # To remove all untagged images:
 docker rmi $(docker images | grep "^<none>" | awk "{print $3}")
 
+# ##########################################################################
+# what to do when
+# 'permission denied while trying to connect to the docker API at unix:///var/run/docker.sock'
+# ##########################################################################
+# checking
+id -nG                      # is "docker" listed?
+ls -l /var/run/docker.sock  # should be srw-rw---- root docker
+systemctl is-active docker  # daemon running?
+
+# Fix
+sudo usermod -aG docker "$USER" # then logout/login (or restart)
+# for a quick test in one shell:
+newgrp docker # only affects the current shell session
+docker image pull alpine
+# ##########################################################################

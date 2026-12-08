@@ -1,0 +1,37 @@
+Run everything from the repo root.
+
+## Container lifecycle
+
+```bash
+# build (if needed) and start onemind + postgres + pgadmin
+devcontainer up --workspace-folder .
+
+# what's running
+docker compose ps
+
+# restart the app container (kills yarn start)
+docker compose restart onemind
+
+# stop but keep containers and DB data
+docker compose stop
+
+# stop and remove everything (the DB data is lost too, since postgres has no volume)
+docker compose down
+```
+
+## Running commands inside the container
+
+```bash
+# interactive shell (as user `node`, in /src)
+devcontainer exec --workspace-folder . bash
+
+# Running the app in foreground
+devcontainer exec --workspace-folder . bash -c 'cd onemind && yarn install'
+
+# run the app in background, with logs written to a file:
+devcontainer exec --workspace-folder . \
+  bash -c 'cd onemind && (nohup yarn start > /tmp/onemind.log 2>&1 &)'
+# reading the logs
+devcontainer exec --workspace-folder . tail -f /tmp/onemind.log
+```
+

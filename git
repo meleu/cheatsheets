@@ -1,3 +1,8 @@
+# Timestamp of the very first commit
+# Other format:
+# - %ai: the author date (when the change was originally written)
+# git log --max-parents=0 --format='%ci' HEAD
+
 # Create a new branch with a blank commit history
 git checkout --orphan new-branch-name
 # NOTE: the new branch has no commit history, but your files are present.
@@ -155,6 +160,14 @@ git reset --hard HEAD~2
 # Checkout the fb branch, and rebase from <remote>
 git reset --hard <remote>/<branch>
 
+# Rebase the current branch so its commits sit on top
+# of the master, in case of conflicts, keep master's version.
+git rebase -X ours origin/master
+# NOTE: we're using `ours` and not `theirs` because during a
+# rebase git swaps the two names compared to a merge:
+# - `ours` is the branch we're rebasing onto `master`
+# - `theirs` is the current branch's commits as they're replayed
+
 # To revert first/initial commit on a branch:
 # Running git reset --hard HEAD~1 will give error:
 # fatal: ambiguous argument 'HEAD~1': unknown revision or path not in the working tree.
@@ -295,6 +308,31 @@ git config user.signingkey [KEYID]
 
 # Set signing of commits globally
 git config --global commit.gpgsign true
+
+######################################################################
+# git worktrees
+######################################################################
+# list
+git worktree list
+
+# add a worktree for an EXISTING branch
+git worktree add ../${myrepo}-${branch} ${branch}
+
+# add a worktree for a NEW branch
+git worktree add -b ${new_branch} ../${myrepo}-${new_branch}
+
+# add the worktree, then populate its submodules
+git worktree add ../myrepo-feature feature
+git -C ../myrepo-feature submodule update --init --recursive
+
+# move a worktree
+git worktree move <path1> <path2>
+
+# remove a worktree
+git worktree remove <path>
+
+# cleanup metadata for worktrees deleted manually
+git worktree prune
 
 ######################################################################
 # git bisect
